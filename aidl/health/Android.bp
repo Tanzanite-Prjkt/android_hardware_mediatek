@@ -26,6 +26,9 @@ cc_binary {
     vendor: true,
     init_rc: ["android.hardware.health-service.mediatek.rc"],
     overrides: ["charger"],
+    ldflags: [
+        "-Wl,--wrap=ioctl",
+    ],
 }
 
 cc_binary {

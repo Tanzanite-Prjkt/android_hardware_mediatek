@@ -10,7 +10,7 @@ service vendor.charger /vendor/bin/hw/android.hardware.health-service.mediatek -
     seclabel u:r:charger_vendor:s0
     user system
     group system graphics wakelock input
-    capabilities SYS_BOOT
+    capabilities SYS_BOOT WAKE_ALARM BLOCK_SUSPEND
     file /dev/kmsg w
     file /sys/fs/pstore/console-ramoops-0 r
     file /sys/fs/pstore/console-ramoops r
@@ -19,4 +19,6 @@ service vendor.charger /vendor/bin/hw/android.hardware.health-service.mediatek -
 on property:init.svc.vendor.charger=running
     chown system system /dev/graphics/fb0
     chown system system /dev/dri/card0
+    chown system system /sys/class/mi_display/disp-DSI-0/backlight
+    chmod 0664 /sys/class/mi_display/disp-DSI-0/backlight
     chmod 0660 /dev/dri/card0
