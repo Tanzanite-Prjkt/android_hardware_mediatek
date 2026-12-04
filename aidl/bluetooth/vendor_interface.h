@@ -23,6 +23,7 @@
 #include "async_fd_watcher.h"
 #include "bluetooth_address.h"
 #include "bt_vendor_lib.h"
+#include "firmware_workarounds.h"
 #include "hci_internals.h"
 #include "hci_packetizer.h"
 
@@ -72,6 +73,7 @@ class VendorInterface {
     int userial_fd_ = -1;
 
   PacketReadCallback event_cb_;
+    FirmwareWorkarounds firmware_workarounds_;
 
   FirmwareStartupTimer* firmware_startup_timer_ = nullptr;
 };
